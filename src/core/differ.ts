@@ -47,6 +47,7 @@ export function diffConfigs(
       continue;
     }
 
+    // TODO(DW-93): numeric tolerance, e.g. timeouts within 10% should not count as changed
     if (a !== b) {
       entries.push({ key, kind: 'changed', left: a, right: b });
     }

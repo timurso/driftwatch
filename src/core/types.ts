@@ -13,6 +13,7 @@ export interface DriftEntry {
 
 export interface DriftReport {
   source: string;
+  // TODO(DW-71): target -> targets[] once baseline mode lands
   target: string;
   entries: DriftEntry[];
   generatedAt: string;
