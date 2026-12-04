@@ -1,6 +1,6 @@
 {
   "strict": true,
-  "ignoreKeys": ["LOG_"],
+  "ignoreKeys": ["LOG_", "features.*"],
   "format": "text",
   "plugins": []
 }
