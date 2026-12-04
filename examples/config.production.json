@@ -1,0 +1,18 @@
+{
+  "app": {
+    "name": "driftwatch-demo",
+    "port": 8080
+  },
+  "db": {
+    "host": "prod-db.internal",
+    "port": 5432,
+    "replicas": ["prod-r1.internal", "prod-r2.internal"]
+  },
+  "features": {
+    "newUi": false
+  },
+  "auth": {
+    "tokenTtl": 900,
+    "apiKey": "prd_key_0001"
+  }
+}
