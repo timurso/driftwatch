@@ -1,5 +1,7 @@
 # driftwatch
 
+[![CI](https://github.com/timurso/driftwatch/actions/workflows/ci.yml/badge.svg)](https://github.com/timurso/driftwatch/actions/workflows/ci.yml)
+
 Detect configuration drift between environments.
 
 `driftwatch` compares two config files (say, staging and production) and tells you
@@ -53,6 +55,14 @@ driftwatch check config.staging.json config.production.json --format=json | jq '
 | `--config <path>`           | Path to the config file                                        | `.driftwatchrc` |
 | `--no-color`                | Disable coloured output                                        |                 |
 | `--verbose`                 | Print more detail while running                                |                 |
+
+Patterns can be combined:
+
+```sh
+driftwatch check .env.staging .env.production --ignore "DB_{HOST,PORT},LOG_*"
+```
+
+The same patterns apply to `snapshot`.
 
 ### Exit codes
 
@@ -134,6 +144,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [x] JSON reporter
 - [x] Markdown reporter (for PR comments)
 - [ ] `check --against-snapshot`
+- [ ] `--max-drift <n>`: allow up to n differences before failing
+- [ ] Compare more than two environments at once (matrix view)
 - [ ] Remote sources (S3, SSM Parameter Store)
 - [ ] Plugins
 
