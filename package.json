@@ -1,0 +1,34 @@
+{
+  "name": "driftwatch",
+  "version": "0.3.2",
+  "description": "Detect configuration drift between environments",
+  "license": "MIT",
+  "main": "dist/cli.js",
+  "bin": {
+    "driftwatch": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/cli.ts",
+    "test": "vitest run",
+    "lint": "eslint src --ext .ts",
+    "prepublishOnly": "npm run lint && npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "config",
+    "dotenv",
+    "drift",
+    "ci"
+  ],
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
